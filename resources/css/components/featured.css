@@ -44,6 +44,11 @@
   }
 }
 
+#featured_slider {
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
 .slick-slide {
   height: auto;
 }

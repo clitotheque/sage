@@ -2,7 +2,7 @@
 
 @section('main')
     <div class="wrap container p-0" role="document">
-        <div class="content bg-white p-8 pt-1 md:px-48">
+        <div class="content bg-white p-8 pt-1 md:px-25">
             <main class="main">
                 @yield('content')
             </main>

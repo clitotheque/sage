@@ -18,7 +18,7 @@ we always give WP ULIKE the id of the default language post. */
 
 @endphp
 <article @php post_class('flex flex-row flex-wrap justify-center bg-white pt-4') @endphp>
-    <div class="left-column w-1/4 min p-5 flex-grow sm:flex-grow-0 text-center">
+    <div class="left-column w-1/4 min p-5 flex-grow text-center">
         @include('partials.post-image', ['yellow' => true])
         @if (!($caption == null))
             <div class="copyright italic text-gray-600">{{ $caption }}</div>
@@ -43,7 +43,7 @@ we always give WP ULIKE the id of the default language post. */
             @endif
         @endif
     </div>
-    <div class="right-column w-2/4 p-5 flex-grow sm:flex-grow-0">
+    <div class="right-column w-2/4 p-5 flex-grow">
         <div class="entry-content relative">
             @include('partials.post-title', ['more' => true])
             {!! do_shortcode("[wp_ulike id='$like_id']") !!}

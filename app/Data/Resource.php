@@ -95,11 +95,28 @@ class Resource extends ACFPost
     $this->related = function () {
       $rel_contents = (array) get_field('related_content', $this->p->ID);
 
+      // ACF relationship fields can return IDs or WP_Post objects.
+      $rel_posts = array_map(
+        function ($rel) {
+          if (is_numeric($rel)) {
+            return get_post((int) $rel);
+          }
+
+          return $rel;
+        },
+        $rel_contents
+      );
+
       return array_map(
         function ($r) {
           return new Resource($r);
         },
-        array_filter($rel_contents)
+        array_filter(
+          $rel_posts,
+          function ($rel) {
+            return $rel instanceof \WP_Post;
+          }
+        )
       );
     };
 
